@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">自动助播助手</string>
+    <string name="accessibility_service_desc">开启后，本服务将在后台智能提取指定直播平台的弹幕消息，并自动匹配常见菜品问答进行播报解答，协助店员进行直播讲解。</string>
+</resources>

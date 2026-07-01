@@ -1,0 +1,6 @@
+{
+  "name": "自动助播助手",
+  "description": "餐饮门店智能直播伴侣，自动讲解菜品，无障碍读取并解答观众弹幕，支持一键促单、人工接管与多节奏档位。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
