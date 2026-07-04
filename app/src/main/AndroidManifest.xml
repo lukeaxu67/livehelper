@@ -9,6 +9,25 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+    <!-- Android 11+ package visibility: TextToSpeech binds to external engine apps
+         (e.g. com.google.android.tts, com.xiaomi.mibrain.speech). Without this
+         <queries> declaration the system's AppsFilter BLOCKS the cross-package
+         binding on API 30+, so new TextToSpeech(...) onInit reports ERROR (-1)
+         and playback silently falls back to a mute simulation. Declaring the
+         TTS_SERVICE intent makes all installed TTS engines visible to us. -->
+    <queries>
+        <intent>
+            <action android:name="android.speech.tts.TTS_SERVICE" />
+        </intent>
+        <!-- Explicit engine package names: some OEM Android builds (e.g. Xiaomi
+             HyperOS) don't fully honor intent-based queries for cross-app TTS
+             service binding, so name the common engines directly. Add others
+             (e.g. com.baidu.duersdk) if you ship for them. -->
+        <package android:name="com.google.android.tts" />
+        <package android:name="com.xiaomi.mibrain.speech" />
+        <package android:name="com.iflytek.speechsuite" />
+    </queries>
+
     <application
         android:name=".AutoLiveApplication"
         android:allowBackup="true"
